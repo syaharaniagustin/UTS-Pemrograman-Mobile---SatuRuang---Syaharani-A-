@@ -1,0 +1,25 @@
+abstract final class SatuRoutes {
+  static const splash = '/';
+  static const login = '/login';
+  static const registration = '/registration';
+  static const dashboard = '/dashboard';
+  static const dashboardSummary = '/dashboard-summary';
+  static const dashboardCoordinator = '/dashboard-coordinator';
+  static const committeeDashboard = '/committee-dashboard';
+  static const tasks = '/tasks';
+  static const taskDetailMember = '/task-detail-member';
+  static const taskDetailCommittee = '/task-detail-committee';
+  static const taskManagement = '/task-management';
+  static const taskKanban = '/task-kanban';
+  static const taskUpload = '/task-upload';
+  static const eventManagement = '/event-management';
+  static const calendar = '/calendar';
+  static const addSchedule = '/add-schedule';
+  static const memberManagement = '/member-management';
+  static const inviteMember = '/invite-member';
+  static const committeeStatistics = '/committee-statistics';
+  static const chat = '/chat';
+  static const profile = '/profile';
+  static const notifications = '/notifications';
+  static const invitations = '/invitations';
+}
