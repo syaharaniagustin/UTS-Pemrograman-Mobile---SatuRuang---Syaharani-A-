@@ -2,8 +2,8 @@ import 'dart:async' show unawaited;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:flutterfun/navigation/app_routes.dart';
-import 'package:flutterfun/saturuang_app.dart';
+import 'package:saturuang/navigation/app_routes.dart';
+import 'package:saturuang/saturuang_app.dart';
 
 void main() {
   testWidgets('login can open the dashboard and navigate to tasks', (

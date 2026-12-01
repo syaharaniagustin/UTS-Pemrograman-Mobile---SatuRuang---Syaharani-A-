@@ -1,7 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-import 'package:flutterfun/saturuang_app.dart';
+import 'package:saturuang/saturuang_app.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();

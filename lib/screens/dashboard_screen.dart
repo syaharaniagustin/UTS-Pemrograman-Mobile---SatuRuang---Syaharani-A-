@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import 'package:flutterfun/navigation/app_routes.dart';
-import 'package:flutterfun/theme/saturuang_theme.dart';
-import 'package:flutterfun/widgets/screen_widgets.dart';
-import 'package:flutterfun/screens/dashboard_role_switcher.dart';
+import 'package:saturuang/navigation/app_routes.dart';
+import 'package:saturuang/theme/saturuang_theme.dart';
+import 'package:saturuang/widgets/screen_widgets.dart';
+import 'package:saturuang/screens/dashboard_role_switcher.dart';
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key});

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import 'package:flutterfun/screens/schedule_data.dart';
-import 'package:flutterfun/theme/saturuang_theme.dart';
-import 'package:flutterfun/widgets/screen_widgets.dart';
+import 'package:saturuang/screens/schedule_data.dart';
+import 'package:saturuang/theme/saturuang_theme.dart';
+import 'package:saturuang/widgets/screen_widgets.dart';
 
 class AddScheduleScreen extends StatefulWidget {
   const AddScheduleScreen({super.key});

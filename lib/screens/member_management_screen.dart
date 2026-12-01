@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import 'package:flutterfun/navigation/app_routes.dart';
-import 'package:flutterfun/theme/saturuang_theme.dart';
-import 'package:flutterfun/widgets/screen_widgets.dart';
+import 'package:saturuang/navigation/app_routes.dart';
+import 'package:saturuang/theme/saturuang_theme.dart';
+import 'package:saturuang/widgets/screen_widgets.dart';
 
 class MemberManagementScreen extends StatefulWidget {
   const MemberManagementScreen({super.key});
