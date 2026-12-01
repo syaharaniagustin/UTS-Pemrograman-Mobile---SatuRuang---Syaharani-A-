@@ -6,7 +6,7 @@ import 'package:saturuang/navigation/app_routes.dart';
 import 'package:saturuang/saturuang_app.dart';
 
 void main() {
-  testWidgets('login can open the dashboard and navigate to tasks', (
+  testWidgets('login offers Google sign-in and disables unavailable credentials', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(412, 917);
@@ -15,23 +15,23 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
 
     await tester.pumpWidget(const SatuRuangApp());
-    expect(find.text('Masuk ke SatuRuang'), findsOneWidget);
-
-    await tester.enterText(
-      find.byType(TextFormField).at(0),
-      'anggota@example.id',
-    );
-    await tester.enterText(find.byType(TextFormField).at(1), 'rahasia');
+    expect(find.text('SatuRuang'), findsWidgets);
     await tester.tap(find.text('Masuk'));
     await tester.pumpAndSettle();
-    expect(find.text('Aktivitas Cepat'), findsOneWidget);
-
-    await tester.tap(find.text('Tugas').last);
-    await tester.pumpAndSettle();
-    expect(find.text('Daftar Tugas'), findsOneWidget);
+    expect(find.text('Masuk ke SatuRuang'), findsOneWidget);
+    expect(
+      find.text(
+        'Login email/password belum terhubung. Gunakan Google untuk masuk.',
+      ),
+      findsOneWidget,
+    );
+    expect(
+      tester.widget<TextFormField>(find.byType(TextFormField).first).enabled,
+      isFalse,
+    );
   });
 
-  testWidgets('menu exposes the committee and management pages', (
+  testWidgets('login can open the registration page', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(412, 917);
@@ -40,31 +40,11 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
 
     await tester.pumpWidget(const SatuRuangApp());
-    await tester.enterText(
-      find.byType(TextFormField).at(0),
-      'admin@example.id',
-    );
-    await tester.enterText(find.byType(TextFormField).at(1), 'rahasia');
     await tester.tap(find.text('Masuk'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Menu SatuRuang'));
+    await tester.tap(find.text('Daftar Sekarang'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Dashboard Panitia'));
-    await tester.pumpAndSettle();
-    expect(find.text('Tugas Panitia'), findsOneWidget);
-
-    await tester.tap(find.byTooltip('Menu SatuRuang'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Kelola Tugas'));
-    await tester.pumpAndSettle();
-    expect(find.text('Buat Tugas Baru'), findsOneWidget);
-
-    await tester.enterText(find.byType(TextField).first, 'Persiapan panggung');
-    await tester.tap(find.text('Buat Tugas'));
-    await tester.pumpAndSettle();
-    await tester.drag(find.byType(ListView).last, const Offset(0, -900));
-    await tester.pumpAndSettle();
-    expect(find.text('Persiapan panggung'), findsOneWidget);
+    expect(find.text('Lengkapi Profil'), findsOneWidget);
   });
 
   testWidgets('all fourteen screen routes build on a phone viewport', (

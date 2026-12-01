@@ -1,12 +1,38 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:saturuang/auth/auth_controller.dart';
 import 'package:saturuang/navigation/app_routes.dart';
 import 'package:saturuang/theme/saturuang_theme.dart';
 import 'package:saturuang/widgets/screen_widgets.dart';
 
-class SplashScreen extends StatelessWidget {
-  const SplashScreen({super.key});
+class SplashScreen extends StatefulWidget {
+  const SplashScreen({super.key, required this.auth});
+
+  final AuthController auth;
+
+  @override
+  State<SplashScreen> createState() => _SplashScreenState();
+}
+
+class _SplashScreenState extends State<SplashScreen> {
+  bool _openingLogin = false;
+
+  Future<void> _openLogin() async {
+    if (_openingLogin) return;
+    setState(() => _openingLogin = true);
+    try {
+      await widget.auth.waitForRestore();
+      if (!mounted) return;
+      if (widget.auth.status != AuthStatus.signedOut) {
+        await widget.auth.logout();
+      }
+      if (!mounted) return;
+      Navigator.pushReplacementNamed(context, SatuRoutes.login);
+    } finally {
+      if (mounted) setState(() => _openingLogin = false);
+    }
+  }
 
   @override
   Widget build(BuildContext context) => SatuRuangShell(
@@ -81,13 +107,10 @@ class SplashScreen extends StatelessWidget {
               top: y(652),
               width: 364 * scale,
               child: SatuButton(
-                label: 'Masuk',
+                label: _openingLogin ? 'Menyiapkan login...' : 'Masuk',
                 height: 48 * scale,
                 border: false,
-                onPressed: () => Navigator.pushReplacementNamed(
-                  context,
-                  SatuRoutes.login,
-                ),
+                onPressed: _openingLogin ? null : _openLogin,
               ),
             ),
             Positioned(
@@ -100,10 +123,7 @@ class SplashScreen extends StatelessWidget {
                 color: SatuColors.white,
                 textColor: SatuColors.navy,
                 border: false,
-                onPressed: () => Navigator.pushReplacementNamed(
-                  context,
-                  SatuRoutes.registration,
-                ),
+                onPressed: _openingLogin ? null : _openLogin,
               ),
             ),
           ],
